@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Greetings Demo</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+
+    <main class="glass-container">
+        <div class="content-wrapper">
+            <h1 class="title">Discover India</h1>
+            <p class="subtitle">Enter your name to be greeted in languages across India.</p>
+
+            <div class="input-group">
+                <input type="text" id="nameInput" placeholder="Enter your name..." autocomplete="off">
+                <button id="greetBtn">Greet Me<span class="btn-icon">✨</span></button>
+            </div>
+
+            <div id="greetingDisplay" class="greeting-display hidden">
+                <div class="greeting-text" id="greetingText"></div>
+                <div class="language-badge" id="languageBadge"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
