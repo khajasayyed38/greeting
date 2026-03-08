@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     let lastIndex = -1;
+    let greetInterval = null;
 
     // Function to get a random greeting different from the last one
     const getRandomGreeting = () => {
@@ -45,20 +46,30 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Hide current greeting to re-trigger animation
-        greetingDisplay.classList.remove('show');
+        // Clear existing interval if button is clicked again
+        if (greetInterval) {
+            clearInterval(greetInterval);
+        }
 
-        // Small timeout to allow the hide transition to start before changing text
-        setTimeout(() => {
-            const randomGreetInfo = getRandomGreeting();
-            const personalizedGreeting = randomGreetInfo.text.replace('{name}', name);
+        const showGreeting = () => {
+            greetingDisplay.classList.remove('show');
 
-            greetingText.textContent = personalizedGreeting;
-            languageBadge.textContent = randomGreetInfo.lang;
+            setTimeout(() => {
+                const randomGreetInfo = getRandomGreeting();
+                const personalizedGreeting = randomGreetInfo.text.replace('{name}', name);
 
-            // Show new greeting
-            greetingDisplay.classList.add('show');
-        }, 150); // Short delay matches UI snappiness
+                greetingText.textContent = personalizedGreeting;
+                languageBadge.textContent = randomGreetInfo.lang;
+
+                greetingDisplay.classList.add('show');
+            }, 300); // 300ms delay for smooth fade-out before changing
+        };
+
+        // Show first greeting immediately
+        showGreeting();
+
+        // Start auto-rotating greetings every 3 seconds
+        greetInterval = setInterval(showGreeting, 3000);
     };
 
     // Event listeners
